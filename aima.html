@@ -1,0 +1,3007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COUNSELOR'S CORNEL 27 - Professional Counseling Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4A7C59;
+      --primary-light: #6B9B7A;
+      --primary-dark: #3A6249;
+      --secondary: #7BA3A8;
+      --accent: #D4A574;
+      --accent-light: #E8C9A8;
+      --lavender: #9B8AA5;
+      --lavender-light: #B8A8C2;
+      --bg-cream: #FAF8F5;
+      --bg-warm: #F5F0E8;
+      --text-dark: #2D3A2E;
+      --text-muted: #5A6B5C;
+      --text-light: #8A9A8C;
+      --white: #FFFFFF;
+      --shadow: rgba(74, 124, 89, 0.1);
+      --shadow-strong: rgba(74, 124, 89, 0.2);
+      --border: #E5E0D8;
+      --error: #C54B4B;
+      --success: #4A7C59;
+      --gradient-hero: linear-gradient(135deg, #4A7C59 0%, #7BA3A8 50%, #D4A574 100%);
+    }
+
+    .dark {
+      --primary: #6B9B7A;
+      --primary-light: #8BB99A;
+      --primary-dark: #4A7C59;
+      --secondary: #8BB4B9;
+      --accent: #E8C9A8;
+      --accent-light: #F0DCC4;
+      --lavender: #B8A8C2;
+      --lavender-light: #D4C5E0;
+      --bg-cream: #1A1F1A;
+      --bg-warm: #242A24;
+      --text-dark: #E8EDE9;
+      --text-muted: #B8C4BA;
+      --text-light: #8A9A8C;
+      --white: #2A322B;
+      --shadow: rgba(0, 0, 0, 0.3);
+      --shadow-strong: rgba(0, 0, 0, 0.5);
+      --border: #3A423B;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 20px var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo i {
+      font-size: 1.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      padding: 0.5rem 1rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .nav-cta {
+      background: var(--accent) !important;
+      color: var(--text-dark) !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-light) !important;
+      transform: translateY(-2px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Page Sections */
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding-top: 80px;
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: calc(100vh - 80px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--gradient-hero);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-content {
+      text-align: center;
+      color: var(--white);
+      padding: 2rem;
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      margin-bottom: 1.5rem;
+      text-shadow: 2px 2px 20px rgba(0,0,0,0.2);
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      opacity: 0.95;
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+
+    .btn-secondary:hover {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--text-dark);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-lavender {
+      background: var(--lavender);
+      color: var(--white);
+    }
+
+    .btn-lavender:hover {
+      background: var(--lavender-light);
+      transform: translateY(-2px);
+    }
+
+    /* Section Styles */
+    .section {
+      padding: 5rem 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 4rem;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--white);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      border: 1px solid var(--border);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-hero);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px var(--shadow-strong);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .service-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.3s ease;
+    }
+
+    .service-link:hover {
+      gap: 0.75rem;
+    }
+
+    /* Testimonials */
+    .testimonials-section {
+      background: var(--bg-warm);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem;
+      color: var(--primary-light);
+      opacity: 0.3;
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      line-height: 1;
+    }
+
+    .testimonial-text {
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      background: var(--gradient-hero);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .author-info h4 {
+      font-size: 1rem;
+      color: var(--text-dark);
+    }
+
+    .author-info span {
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    /* Emergency Banner */
+    .emergency-banner {
+      background: linear-gradient(135deg, #C54B4B, #D46A6A);
+      color: var(--white);
+      padding: 1.5rem 2rem;
+      text-align: center;
+    }
+
+    .emergency-banner h4 {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .emergency-banner a {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    /* About Page */
+    .about-hero {
+      background: var(--lavender);
+      padding: 4rem 2rem;
+    }
+
+    .about-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-image {
+      background: var(--gradient-hero);
+      border-radius: 30px;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-image i {
+      font-size: 8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .about-text h1 {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      color: var(--white);
+    }
+
+    .about-text p {
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .values-list {
+      list-style: none;
+      margin: 2rem 0;
+    }
+
+    .values-list li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .values-list i {
+      color: var(--accent-light);
+      font-size: 1.25rem;
+    }
+
+    /* Counselors Team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .team-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      border: 1px solid var(--border);
+    }
+
+    .team-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .team-photo {
+      height: 280px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .team-photo i {
+      font-size: 6rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .team-info {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .team-info h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .team-info .role {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .team-info p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Booking System */
+    .booking-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 3rem;
+      box-shadow: 0 10px 40px var(--shadow);
+    }
+
+    .booking-steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .booking-steps::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 10%;
+      right: 10%;
+      height: 3px;
+      background: var(--border);
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-number {
+      width: 42px;
+      height: 42px;
+      background: var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--text-light);
+      transition: all 0.3s ease;
+    }
+
+    .step.active .step-number {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .step.completed .step-number {
+      background: var(--success);
+      color: var(--white);
+    }
+
+    .step-label {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .step.active .step-label {
+      color: var(--primary);
+    }
+
+    .booking-form-step {
+      display: none;
+    }
+
+    .booking-form-step.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .counselor-select {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .counselor-option {
+      padding: 1.5rem;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .counselor-option:hover {
+      border-color: var(--primary-light);
+    }
+
+    .counselor-option.selected {
+      border-color: var(--primary);
+      background: rgba(74, 124, 89, 0.05);
+    }
+
+    .counselor-option i {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .counselor-option h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .counselor-option span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .time-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .time-slot {
+      padding: 0.75rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .time-slot:hover {
+      border-color: var(--primary-light);
+    }
+
+    .time-slot.selected {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .session-type {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .type-option {
+      flex: 1;
+      padding: 1.5rem;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .type-option:hover {
+      border-color: var(--primary-light);
+    }
+
+    .type-option.selected {
+      border-color: var(--primary);
+      background: rgba(74, 124, 89, 0.05);
+    }
+
+    .type-option i {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .booking-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Resources Page */
+    .resources-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      background: var(--bg-warm);
+      color: var(--text-muted);
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .resource-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.3s ease;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .resource-thumbnail {
+      height: 180px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .resource-thumbnail i {
+      font-size: 3.5rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .resource-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: var(--accent);
+      color: var(--text-dark);
+      padding: 0.35rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .resource-content {
+      padding: 1.5rem;
+    }
+
+    .resource-content h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .resource-content p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .resource-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-light);
+      font-size: 0.85rem;
+    }
+
+    /* Audio Player */
+    .audio-player {
+      background: var(--bg-warm);
+      padding: 1rem;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+
+    .audio-progress {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .audio-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      border-radius: 3px;
+      transition: width 0.1s linear;
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .play-btn {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      border: none;
+      border-radius: 50%;
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .audio-time {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact Page */
+    .contact-section {
+      background: var(--lavender);
+    }
+
+    .contact-main-header {
+      text-align: center;
+      padding: 3rem 2rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-main-header h1 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .contact-main-header p {
+      color: rgba(255,255,255,0.9);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    .contact-info h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+
+    .contact-info > p {
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 2rem;
+    }
+
+    .contact-details {
+      list-style: none;
+    }
+
+    .contact-details li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      color: var(--white);
+    }
+
+    .contact-details i {
+      width: 45px;
+      height: 45px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-details strong {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-form {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px var(--shadow);
+    }
+
+    .contact-form h3 {
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-dark);
+    }
+
+    /* Emergency Page */
+    .emergency-hero {
+      background: linear-gradient(135deg, #C54B4B, #D46A6A);
+      color: var(--white);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .emergency-hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .emergency-hero p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+    }
+
+    .hotlines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .hotline-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      border: 2px solid var(--border);
+    }
+
+    .hotline-card i {
+      font-size: 3rem;
+      color: var(--error);
+      margin-bottom: 1rem;
+    }
+
+    .hotline-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hotline-card .number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .hotline-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* My Library Page */
+    .library-section {
+      background: var(--bg-warm);
+    }
+
+    .library-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .library-header h2 {
+      font-size: 2rem;
+      color: var(--text-dark);
+    }
+
+    .library-stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .library-item {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .library-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px var(--shadow);
+    }
+
+    .library-item-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .library-item-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: var(--white);
+    }
+
+    .library-item-icon.video {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+
+    .library-item-icon.book {
+      background: linear-gradient(135deg, var(--lavender), var(--lavender-light));
+    }
+
+    .library-item-icon.audio {
+      background: linear-gradient(135deg, var(--accent), #E8C9A8);
+    }
+
+    .library-item-icon.article {
+      background: linear-gradient(135deg, var(--secondary), #A8C5C8);
+    }
+
+    .library-item h4 {
+      font-size: 1.1rem;
+      color: var(--text-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .library-item-type {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .library-item p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .library-item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .library-item-date {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    .library-item-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .library-item-actions button {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .btn-view {
+      background: var(--primary-light);
+      color: var(--white);
+    }
+
+    .btn-view:hover {
+      background: var(--primary);
+    }
+
+    .btn-delete {
+      background: var(--bg-warm);
+      color: var(--error);
+    }
+
+    .btn-delete:hover {
+      background: var(--error);
+      color: var(--white);
+    }
+
+    .empty-library {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-muted);
+    }
+
+    .empty-library i {
+      font-size: 4rem;
+      color: var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .empty-library h3 {
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Add to Library Form */
+    .add-library-form {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 2px dashed var(--border);
+    }
+
+    .add-library-form h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 2.5rem;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.active .modal {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-header h3 {
+      font-size: 1.5rem;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: var(--bg-warm);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--error);
+      color: var(--white);
+    }
+
+    /* Success Animation */
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      animation: successPop 0.5s ease;
+    }
+
+    .success-icon i {
+      font-size: 2.5rem;
+      color: var(--white);
+    }
+
+    @keyframes successPop {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    /* Footer */
+    footer {
+      background: var(--text-dark);
+      color: var(--grey);
+      padding: 4rem 2rem 2rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+    }
+
+    .footer-brand h3 {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-brand p {
+      color: rgba(28, 5, 226, 0.7);
+      font-size: 0.95rem;
+    }
+
+    .footer-links h4 {
+      font-size: 1.1rem;
+      margin-bottom: 1.25rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: rgba(12, 6, 6, 0.897);
+      text-decoration: none;
+      display: block;
+      padding: 0.35rem 0;
+      transition: color 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 3rem auto 0;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: rgba(68, 6, 6, 0.6);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    /* Search Bar */
+    .search-bar {
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 1rem 1.5rem 1rem 3rem;
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      font-size: 1rem;
+      background: var(--white);
+      color: var(--text-dark);
+    }
+
+    .search-bar input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .search-bar i {
+      position: absolute;
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+    }
+
+    /* Mobile Styles */
+    @media (max-width: 900px) {
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--grey);
+        flex-direction: column;
+        padding: 1rem;
+        gap: 0.25rem;
+        box-shadow: 0 10px 30px var(--shadow);
+        transform: translateY(-150%);
+        transition: transform 0.3s ease;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        height: 300px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-steps {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .booking-steps::before {
+        display: none;
+      }
+
+      .step-label {
+        display: none;
+      }
+
+      .session-type {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section {
+        padding: 3rem 1rem;
+      }
+
+      .booking-container {
+        padding: 1.5rem;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .library-header {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* Animations on Scroll */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .animate-on-scroll.animated {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Video Modal */
+    .video-player-container {
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .video-player-container i {
+      font-size: 4rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .video-play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .video-play-overlay:hover {
+      background: rgba(0,0,0,0.5);
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Toast Notifications */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--text-dark);
+      color: var(--white);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transform: translateX(150%);
+      transition: transform 0.4s ease;
+      z-index: 3000;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    .toast.success {
+      background: var(--success);
+    }
+
+    .toast.error {
+      background: var(--error);
+    }
+
+    /* Confirm Dialog */
+    .confirm-dialog {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      padding: 1rem;
+    }
+
+    .confirm-dialog-content {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .confirm-dialog-content p {
+      margin-bottom: 1.5rem;
+      color: var(--text-dark);
+    }
+
+    .confirm-dialog-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="#" class="logo" onclick="showPage('home')">
+      <i class="fas fa-leaf"></i>
+       COUNSELOR'S CORNEL 27
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('home')" class="active">Home</a></li>
+      <li><a href="#" onclick="showPage('about')">About</a></li>
+      <li><a href="#" onclick="showPage('services')">Services</a></li>
+      <li><a href="#" onclick="showPage('resources')">Resources</a></li>
+      <li><a href="#" onclick="showPage('library')">My Library</a></li>
+      <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+      <li><a href="#" onclick="showPage('emergency')">Emergency</a></li>
+      <li><a href="#" onclick="showPage('booking')" >Book Session</a></li>
+    </ul>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Home Page -->
+  <main class="page active" id="page-home">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-badge"><i class="fas fa-heart"></i> Professional Mental Health Support</span>
+        <h1>You're Not Alone.<br>Support Starts Here.</h1>
+        <p>Confidential, compassionate counseling services to help you navigate life's challenges. Take the first step toward healing today.</p>
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-primary" onclick="showPage('booking')">
+            <i class="fas fa-calendar-check"></i> Book a Session
+          </a>
+          <a href="#" class="btn btn-secondary" onclick="showPage('services')">
+            <i class="fas fa-arrow-right"></i> Our Services
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-badge">Our Services</span>
+        <h2>Comprehensive Counseling Support</h2>
+        <p>We offer a range of professional mental health services tailored to meet your unique needs.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon"><i class="fas fa-user"></i></div>
+          <h3>Individual Counseling</h3>
+          <p>One-on-one sessions to explore your thoughts, feelings, and behaviors in a safe, confidential environment.</p>
+          <a href="#" class="service-link" onclick="showPage('services')">Learn more <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon"><i class="fas fa-users"></i></div>
+          <h3>Family Therapy</h3>
+          <p>Strengthen family bonds and improve communication through guided therapeutic sessions.</p>
+          <a href="#" class="service-link" onclick="showPage('services')">Learn more <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Youth Counseling</h3>
+          <p>Specialized support for children and adolescents facing academic, social, or emotional challenges.</p>
+          <a href="#" class="service-link" onclick="showPage('services')">Learn more <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon"><i class="fas fa-video"></i></div>
+          <h3>Online Sessions</h3>
+          <p>Convenient virtual counseling from the comfort of your home, with the same quality care.</p>
+          <a href="#" class="service-link" onclick="showPage('services')">Learn more <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section">
+      <div class="section-header">
+        <span class="section-badge">Testimonials</span>
+        <h2>Stories of Healing</h2>
+        <p>Read how our counseling services have helped others on their journey.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card animate-on-scroll">
+          <p class="testimonial-text">"MindHaven gave me the tools to manage my anxiety. The counselors are incredibly understanding and professional. I finally feel like myself again."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">A</div>
+            <div class="author-info">
+              <h4>Anonymous Client</h4>
+              <span>Individual Counseling</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card animate-on-scroll">
+          <p class="testimonial-text">"The family therapy sessions transformed our relationships. We communicate better now and understand each other on a deeper level."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">R</div>
+            <div class="author-info">
+              <h4>R. Family</h4>
+              <span>Family Therapy</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card animate-on-scroll">
+          <p class="testimonial-text">"Online counseling was a lifesaver for my busy schedule. Professional, convenient, and just as effective as in-person sessions."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">M</div>
+            <div class="author-info">
+              <h4>M. Johnson</h4>
+              <span>Online Counseling</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   
+  </main>
+
+  <!-- About Page -->
+  <main class="page" id="page-about">
+    <section class="about-hero">
+      <div class="about-content">
+        <div class="about-image">
+          <i class="fas fa-hands-holding-heart"></i>
+        </div>
+        <div class="about-text">
+          <h1>About Counselor's cornel 27</h1>
+          <p>Founded on the belief that everyone deserves access to quality mental health support, we provide compassionate, confidential counseling services.</p>
+          <p>Our team of licensed professionals is dedicated to creating a safe space where you can explore your thoughts and feelings without judgment.</p>
+          <ul class="values-list">
+            <li><i class="fas fa-check-circle"></i> 100% Confidential Services</li>
+            <li><i class="fas fa-check-circle"></i> Licensed & Experienced Counselors</li>
+            <li><i class="fas fa-check-circle"></i> Evidence-Based Approaches</li>
+            <li><i class="fas fa-check-circle"></i> Flexible Scheduling Options</li>
+            <li><i class="fas fa-check-circle"></i> Inclusive & Welcoming Environment</li>
+          </ul>
+          <a href="#" class="btn btn-primary" onclick="showPage('booking')">
+            <i class="fas fa-calendar"></i> Schedule a Consultation
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Team -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-badge">Our Team</span>
+        <h2>Meet Our Counselors</h2>
+        <p>Experienced professionals dedicated to your mental wellness.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card animate-on-scroll">
+          <div class="team-photo"><i class="fas fa-user-circle"></i></div>
+          <div class="team-info">
+            <h3>Dr. AKIMANA Julliene</h3>
+            <p class="role">Clinical Psychologist</p>
+            <p>15+ years experience in anxiety, depression, and trauma therapy. PhD in Clinical Psychology.</p>
+          </div>
+        </div>
+        <div class="team-card animate-on-scroll">
+          <div class="team-photo" style="background: linear-gradient(135deg, var(--secondary), var(--accent));">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <div class="team-info">
+            <h3>Dr. IRADUKUNDA Jean jules</h3>
+            <p class="role">Marriage & Family Therapist</p>
+            <p>Specializes in couples counseling and family dynamics. Licensed MFT with 10+ years experience.</p>
+          </div>
+        </div>
+        <div class="team-card animate-on-scroll">
+          <div class="team-photo" style="background: linear-gradient(135deg, var(--accent), var(--primary));">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <div class="team-info">
+            <h3>Dr. UKWISHAKA Aimable</h3>
+            <p class="role">Youth Counselor</p>
+            <p>Expert in child and adolescent psychology. Specializes in academic stress and behavioral issues.</p>
+          </div>
+        </div>
+        <div class="team-card animate-on-scroll">
+          <div class="team-photo" style="background: linear-gradient(135deg, var(--lavender), var(--lavender-light));">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <div class="team-info">
+            <h3>NDAYISENGA Eriel</h3>
+            <p class="role">Addiction Counselor</p>
+            <p>Certified addiction specialist with expertise in recovery support and relapse prevention.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ethics & Confidentiality -->
+    <section class="section" style="background: var(--bg-warm);">
+      <div class="section-header">
+        <span class="section-badge">Our Commitment</span>
+        <h2>Ethics & Confidentiality</h2>
+        <p>Your privacy and trust are our highest priorities.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-lock"></i></div>
+          <h3>Complete Confidentiality</h3>
+          <p>All sessions and communications are strictly confidential, protected by professional ethics and legal requirements.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Secure Data Protection</h3>
+          <p>Your personal information is encrypted and stored securely, following the highest data protection standards.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-balance-scale"></i></div>
+          <h3>Ethical Practice</h3>
+          <p>Our counselors adhere to strict professional codes of ethics, ensuring respectful and unbiased treatment.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Services Page -->
+  <main class="page" id="page-services">
+    <section class="section">
+      <div class="section-header">
+        <span class="section-badge">Our Services</span>
+        <h2>Counseling Services</h2>
+        <p>Comprehensive mental health support tailored to your unique journey.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon"><i class="fas fa-user"></i></div>
+          <h3>Individual Counseling</h3>
+          <p>One-on-one sessions addressing personal challenges including anxiety, depression, stress, self-esteem, and life transitions.</p>
+          <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Duration:</strong> 50-60 minutes</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Format:</strong> In-person or Online</p>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon" style="background: linear-gradient(135deg, var(--secondary), var(--primary-light));">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h3>Youth & Student Counseling</h3>
+          <p>Specialized support for children, teens, and students facing academic pressure, social challenges, or emotional difficulties.</p>
+          <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Ages:</strong> 8-22 years</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Format:</strong> In-person preferred</p>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon" style="background: linear-gradient(135deg, var(--accent), var(--secondary));">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h3>Marriage & Couples Therapy</h3>
+          <p>Strengthen your relationship through improved communication, conflict resolution, and deeper emotional connection.</p>
+          <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Duration:</strong> 75-90 minutes</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Format:</strong> In-person or Online</p>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon" style="background: linear-gradient(135deg, #7BA3A8, #A8C5C8);">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3>Family Therapy</h3>
+          <p>Heal family relationships, improve dynamics, and create healthier communication patterns within your family unit.</p>
+          <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Duration:</strong> 75-90 minutes</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Format:</strong> In-person preferred</p>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon" style="background: linear-gradient(135deg, var(--lavender), var(--lavender-light));">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3>Trauma & Stress Management</h3>
+          <p>Evidence-based approaches including EMDR and CBT to help process trauma and develop healthy coping mechanisms.</p>
+          <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Approach:</strong> EMDR, CBT, Somatic</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Format:</strong> In-person or Online</p>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon" style="background: linear-gradient(135deg, #D4A574, #E8C9A8);">
+            <i class="fas fa-hand-holding-medical"></i>
+          </div>
+          <h3>Addiction Recovery Support</h3>
+          <p>Compassionate support for those struggling with substance abuse, behavioral addictions, and recovery maintenance.</p>
+          <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Support:</strong> Individual & Group</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Format:</strong> In-person or Online</p>
+          </div>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 3rem;">
+        <a href="#" class="btn btn-accent" onclick="showPage('booking')">
+          <i class="fas fa-calendar-check"></i> Book a Session Now
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Resources Page -->
+  <main class="page" id="page-resources">
+    <section class="section">
+      <div class="section-header">
+        <span class="section-badge">Self-Help Library</span>
+        <h2>Resources & Learning</h2>
+        <p>Educational videos, guided meditations, and reading materials to support your journey.</p>
+      </div>
+
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="resourceSearch" placeholder="Search resources..." oninput="filterResources()">
+      </div>
+
+      <div class="resources-tabs">
+        <button class="tab-btn active" onclick="switchTab('all')">All Resources</button>
+        <button class="tab-btn" onclick="switchTab('video')">Videos</button>
+        <button class="tab-btn" onclick="switchTab('audio')">Audio & Meditation</button>
+        <button class="tab-btn" onclick="switchTab('reading')">Reading Materials</button>
+      </div>
+
+      <div class="resource-grid" id="resourceGrid">
+        <!-- Videos -->
+        <div class="resource-card animate-on-scroll" data-category="video">
+          <div class="resource-thumbnail">
+            <span class="resource-badge">Video</span>
+            <i class="fas fa-play-circle"></i>
+          </div>
+          <div class="resource-content">
+            <h3>Understanding Anxiety</h3>
+            <p>Learn about the causes of anxiety and practical strategies to manage it effectively.</p>
+            <div class="resource-meta">
+              <span><i class="fas fa-clock"></i> 15 min</span>
+              <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="saveToLibrary('video', 'Understanding Anxiety', 'Learn about the causes of anxiety and practical strategies.')">Save</button>
+            </div>
+          </div>
+        </div>
+        <div class="resource-card animate-on-scroll" data-category="video">
+          <div class="resource-thumbnail" style="background: linear-gradient(135deg, var(--secondary), var(--accent));">
+            <span class="resource-badge">Video</span>
+            <i class="fas fa-play-circle"></i>
+          </div>
+          <div class="resource-content">
+            <h3>Building Self-Esteem</h3>
+            <p>Discover techniques to develop a healthier self-image and boost your confidence.</p>
+            <div class="resource-meta">
+              <span><i class="fas fa-clock"></i> 20 min</span>
+              <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="saveToLibrary('video', 'Building Self-Esteem', 'Techniques to develop a healthier self-image.')">Save</button>
+            </div>
+          </div>
+        </div>
+        <div class="resource-card animate-on-scroll" data-category="video">
+          <div class="resource-thumbnail" style="background: linear-gradient(135deg, var(--lavender), var(--primary));">
+            <span class="resource-badge">Video</span>
+            <i class="fas fa-play-circle"></i>
+          </div>
+          <div class="resource-content">
+            <h3>Healthy Communication</h3>
+            <p>Learn the art of effective communication in relationships and daily life.</p>
+            <div class="resource-meta">
+              <span><i class="fas fa-clock"></i> 18 min</span>
+              <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="saveToLibrary('video', 'Healthy Communication', 'The art of effective communication.')">Save</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audio -->
+        <div class="resource-card animate-on-scroll" data-category="audio">
+          <div class="resource-thumbnail" style="background: linear-gradient(135deg, #A8C5C8, #7BA3A8);">
+            <span class="resource-badge">Audio</span>
+            <i class="fas fa-headphones"></i>
+          </div>
+          <div class="resource-content">
+            <h3>Guided Meditation for Calm</h3>
+            <p>A soothing 10-minute meditation to help you find inner peace and relaxation.</p>
+            <div class="resource-meta">
+              <span><i class="fas fa-clock"></i> 10 min</span>
+              <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="saveToLibrary('audio', 'Guided Meditation for Calm', 'A soothing meditation for inner peace.')">Save</button>
+            </div>
+          </div>
+        </div>
+        <div class="resource-card animate-on-scroll" data-category="audio">
+          <div class="resource-thumbnail" style="background: linear-gradient(135deg, var(--accent), #D4A574);">
+            <span class="resource-badge">Audio</span>
+            <i class="fas fa-headphones"></i>
+          </div>
+          <div class="resource-content">
+            <h3>Sleep & Relaxation</h3>
+            <p>Gentle audio journey to help you unwind and prepare for restful sleep.</p>
+            <div class="resource-meta">
+              <span><i class="fas fa-clock"></i> 20 min</span>
+              <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="saveToLibrary('audio', 'Sleep & Relaxation', 'Gentle audio to prepare for restful sleep.')">Save</button>
+            </div>
+          </div>
+        </div>
+        <div class="resource-card animate-on-scroll" data-category="audio">
+          <div class="resource-thumbnail" style="background: linear-gradient(135deg, #B8D4A8, var(--primary-light));">
+            <span class="resource-badge">Audiobook</span>
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div class="resource-content">
+            <h3>The Art of Letting Go</h3>
+            <p>An audiobook exploring how to release negative emotions and embrace positivity.</p>
+            <div class="resource-meta">
+              <span><i class="fas fa-clock"></i> 45 min</span>
+              <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="saveToLibrary('audio', 'The Art of Letting Go', 'How to release negative emotions.')">Save</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reading Materials -->
+        <div class="resource-card animate-on-scroll" data-category="reading">
+          <div class="resource-thumbnail" style="background: linear-gradient(135deg, var(--lavender-light), var(--lavender));">
+            <span class="resource-badge">PDF Guide</span>
+            <i class="fas fa-file-pdf"></i>
+          </div>
+          <div class="resource-content">
+            <h3>Stress Management Workbook</h3>
+            <p>A comprehensive workbook with exercises and techniques for managing daily stress.</p>
+            <div class="resource-meta">
+              <span><i class="fas fa-file"></i> 24 pages</span>
+              <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="saveToLibrary('book', 'Stress Management Workbook', 'Exercises for managing daily stress.')">Save</button>
+            </div>
+          </div>
+        </div>
+        <div class="resource-card animate-on-scroll" data-category="reading">
+          <div class="resource-thumbnail" style="background: linear-gradient(135deg, #E8D4C5, #D4A574);">
+            <span class="resource-badge">Article</span>
+            <i class="fas fa-newspaper"></i>
+          </div>
+          <div class="resource-content">
+            <h3>Mindfulness for Beginners</h3>
+            <p>An introduction to mindfulness practices and how to incorporate them into your daily routine.</p>
+            <div class="resource-meta">
+              <span><i class="fas fa-clock"></i> 8 min read</span>
+              <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="saveToLibrary('article', 'Mindfulness for Beginners', 'Introduction to mindfulness practices.')">Save</button>
+            </div>
+          </div>
+        </div>
+        <div class="resource-card animate-on-scroll" data-category="reading">
+          <div class="resource-thumbnail" style="background: linear-gradient(135deg, var(--primary-light), var(--secondary));">
+            <span class="resource-badge">PDF Guide</span>
+            <i class="fas fa-file-pdf"></i>
+          </div>
+          <div class="resource-content">
+            <h3>Healthy Boundaries Guide</h3>
+            <p>Learn how to set and maintain healthy boundaries in all your relationships.</p>
+            <div class="resource-meta">
+              <span><i class="fas fa-file"></i> 18 pages</span>
+              <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="saveToLibrary('book', 'Healthy Boundaries Guide', 'How to set healthy boundaries.')">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- My Library Page -->
+  <main class="page" id="page-library">
+    <section class="section library-section">
+      <div class="library-header">
+        <h2><i class="fas fa-bookmark"></i> My Library</h2>
+        <div class="library-stats">
+          <div class="stat-item">
+            <span class="stat-number" id="videoCount">0</span>
+            <span class="stat-label">Videos</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="bookCount">0</span>
+            <span class="stat-label">Books</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="audioCount">0</span>
+            <span class="stat-label">Audio</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="articleCount">0</span>
+            <span class="stat-label">Articles</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add to Library Form -->
+      <div class="add-library-form">
+        <h3><i class="fas fa-plus-circle"></i> Add New Item</h3>
+        <form onsubmit="addCustomItem(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemType">Type *</label>
+              <select id="itemType" required>
+                <option value="">Select type...</option>
+                <option value="video">Video</option>
+                <option value="book">Book / PDF</option>
+                <option value="audio">Audio / Meditation</option>
+                <option value="article">Article</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="itemTitle">Title *</label>
+              <input type="text" id="itemTitle" required placeholder="Enter title...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="itemDescription">Description</label>
+            <textarea id="itemDescription" rows="2" placeholder="Brief description..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-lavender">
+            <i class="fas fa-plus"></i> Add to Library
+          </button>
+        </form>
+      </div>
+
+      <!-- Library Items -->
+      <div class="library-grid" id="libraryGrid">
+        <!-- Items will be rendered here -->
+      </div>
+
+      <div class="empty-library" id="emptyLibrary" style="display: none;">
+        <i class="fas fa-folder-open"></i>
+        <h3>Your library is empty</h3>
+        <p>Save resources from the Resources page or add your own items above.</p>
+        <a href="#" class="btn btn-accent" style="margin-top: 1rem;" onclick="showPage('resources')">
+          <i class="fas fa-book"></i> Browse Resources
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact Page -->
+  <main class="page" id="page-contact">
+    <section class="contact-section">
+      <div class="contact-main-header">
+        <h1>GET IN TOUCH</h1>
+        <p>Have questions or ready to start your journey? We're here to help.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Contact Information</h2>
+          <p>Reach out and a member of our team will respond within 24 hours.</p>
+          <ul class="contact-details">
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <strong>Address</strong>
+              RWANDA<br>
+                Nyamasheke
+              </div>
+            </li>
+            <li>
+              <i class="fas fa-phone"></i>
+              <div>
+                <strong>Phone</strong>
+                +250 782 738 895
+              </div>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <div>
+                <strong>Email</strong>
+                iradujule010@gmail.com<br>
+                itpaimable5@gmail.com
+              </div>
+            </li>
+            <li>
+              <i class="fas fa-clock"></i>
+              <div>
+                <strong>Hours</strong>
+                Monday - Friday: 9am - 7pm<br>
+                Saturday: 10am - 4pm
+              </div>
+            </li>
+          </ul>
+        </div>
+        <form class="contact-form" onsubmit="submitContactForm(event)">
+          <h3>Send a Message</h3>
+          <div class="form-group">           </div>
+            <div class="counselor-option" onclick="selectCounselor(this, 'Dr. IRADUKUNDA Jean jules')">
+              <i class="fas fa-user-circle"></i>
+              <h4>Dr. IRADUKUNDA Jean jules</h4>
+              <span>Marriage & Family</span>
+            </div>
+            <div class="counselor-option" onclick="selectCounselor(this, 'Dr. UKWISHAKA Aimable')">
+              <i class="fas fa-user-circle"></i>
+              <h4>Dr. UKWISHAKA Aimable</h4>
+              <span>Youth Counselor</span>
+            </div>
+            <div class="counselor-option" onclick="selectCounselor(this, 'Dr. NDAYISENGA Eriel')">
+              <i class="fas fa-user-circle"></i>
+              <h4>Dr. NDAYISENGA Eriel</h4>
+              <span>Addiction Counselor</span>
+            </div>
+            <div class="form-group">
+            <label for="contactName">Full Name *</label>
+            <input type="text" id="contactName" required placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email Address *</label>
+            <input type="email" id="contactEmail" required placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label for="contactCounselor">Preferred Counselor (Optional)</label>
+            <select id="contactCounselor">
+              <option value="">No preference</option>
+              <option value="sarah">Dr. AKIMANA Julliene (Clinical Psychologist)</option>
+              <option value="james">Dr.IRADUKUNDA Jaen jules (Marriage & Family)</option>
+              <option value="emily">Dr. UKWISHAKA Amable (Youth Counselor)</option>
+              <option value="michael">Dr. NDAYISENGA Eliel (Addiction Counselor)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contactSubject">Subject *</label>
+            <input type="text" id="contactSubject" required placeholder="How can we help?">
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message *</label>
+            <textarea id="contactMessage" rows="5" required placeholder="Tell us more about your needs..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-accent" style="width: 100%;">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Emergency Page -->           </div>
+         
+  <main class="page" id="page-emergency">
+    <section class="emergency-hero">
+      <h1><i class="fas fa-exclamation-triangle"></i> Crisis Support</h1>
+      <p>If you or someone you know is in immediate danger, please call emergency services (911) immediately.</p>
+    </section>
+    <section class="section">
+      <div class="section-header">
+        <h2>Emergency Hotlines</h2>
+        <p>These resources are available 0808 for immediate support.</p>
+      </div>
+      <div class="hotlines-grid">
+        <div class="hotline-card animate-on-scroll">
+          <i class="fas fa-phone-alt"></i>
+          <h3>National Suicide Prevention</h3>
+          <div class="number">988</div>
+          <p>Free, confidential support for people in distress, 24/7.</p>
+        </div>
+        <div class="hotline-card animate-on-scroll">
+          <i class="fas fa-comments"></i>
+          <h3>Crisis Text Line</h3>
+          <div class="number">Text HOME to 0808</div>
+          <p>Free, 0808 crisis support via text message.</p>
+        </div>
+        <div class="hotline-card animate-on-scroll">
+          <i class="fas fa-hand-holding-heart"></i>
+          <h3>IRADUKUNDA Jean jules</h3>
+          <div class="number">250 782 738 895</div>
+          <p>Treatment referral service for substance abuse and mental health.</p>
+        </div>
+      </div>
+      <div style="max-width: 800px; margin: 3rem auto 0; padding: 2rem; background: var(--bg-warm); border-radius: 16px; text-align: center;">
+        <h3 style="color: var(--error); margin-bottom: 1rem;"><i class="fas fa-info-circle"></i> Important Disclaimer</h3>
+        <p style="color: var(--text-muted);">These resources provide immediate crisis support but are not a replacement for emergency medical services. If you are in immediate physical danger, please call 911 or go to your nearest emergency room.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Booking Page -->
+  <main class="page" id="page-booking">
+    <section class="section">
+      <div class="section-header">
+        <span class="section-badge">Appointments</span>
+        <h2>Book Your Session</h2>
+        <p>Schedule a confidential counseling session with one of our professionals.</p>
+      </div>
+      <div class="booking-container">
+        <div class="booking-steps">
+          <div class="step active" data-step="1">
+            <div class="step-number">1</div>
+            <span class="step-label">Counselor</span>
+          </div>
+          <div class="step" data-step="2">
+            <div class="step-number">2</div>
+            <span class="step-label">Date & Time</span>
+          </div>
+          <div class="step" data-step="3">
+            <div class="step-number">3</div>
+            <span class="step-label">Session Type</span>
+          </div>
+          <div class="step" data-step="4">
+            <div class="step-number">4</div>
+            <span class="step-label">Your Info</span>
+          </div>
+        </div>
+
+        <!-- Step 1: Select Counselor -->
+        <div class="booking-form-step active" id="bookingStep1">
+          <h3 style="margin-bottom: 1.5rem;">Select Your Counselor</h3>
+          <div class="counselor-select">
+            <div class="counselor-option" onclick="selectCounselor(this, 'Dr. Sarah Mitchell')">
+              <i class="fas fa-user-circle"></i>
+              <h4>Dr. AKIMANA Julliene</h4>
+              <span>Clinical Psychologist</span>
+            </div>
+            <div class="counselor-option" onclick="selectCounselor(this, 'James Thompson')">
+              <i class="fas fa-user-circle"></i>
+              <h4>JDr. IRADUKUNDA Jean jules</h4>
+              <span>Marriage & Family</span>
+            </div>
+            <div class="counselor-option" onclick="selectCounselor(this, 'Dr. Emily Chen')">
+              <i class="fas fa-user-circle"></i>
+              <h4>Dr. UKWISHAKA Aimable</h4>
+              <span>Youth Counselor</span>
+            </div>
+            <div class="counselor-option" onclick="selectCounselor(this, 'Michael Roberts')">
+              <i class="fas fa-user-circle"></i>
+              <h4>NDAYISENGA Eriel</h4>
+              <span>Addiction Specialist</span>
+            </div>
+          </div>
+          <div class="booking-nav">
+            <div></div>
+            <button class="btn btn-accent" onclick="nextBookingStep(2)">Next <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 2: Date & Time -->
+        <div class="booking-form-step" id="bookingStep2">
+          <h3 style="margin-bottom: 1.5rem;">Select Date & Time</h3>
+          <div class="form-group">
+            <label for="bookingDate">Preferred Date</label>
+            <input type="date" id="bookingDate" min="" required>
+          </div>
+          <div class="form-group">
+            <label>Available Time Slots</label>
+            <div class="time-slots">
+              <div class="time-slot" onclick="selectTime(this, '9:00 AM')">9:00 AM</div>
+              <div class="time-slot" onclick="selectTime(this, '10:00 AM')">10:00 AM</div>
+              <div class="time-slot" onclick="selectTime(this, '11:00 AM')">11:00 AM</div>
+              <div class="time-slot" onclick="selectTime(this, '1:00 PM')">1:00 PM</div>
+              <div class="time-slot" onclick="selectTime(this, '2:00 PM')">2:00 PM</div>
+              <div class="time-slot" onclick="selectTime(this, '3:00 PM')">3:00 PM</div>
+              <div class="time-slot" onclick="selectTime(this, '4:00 PM')">4:00 PM</div>
+              <div class="time-slot" onclick="selectTime(this, '5:00 PM')">5:00 PM</div>
+            </div>
+          </div>
+          <div class="booking-nav">
+            <button class="btn btn-secondary" style="border-color: var(--primary); color: var(--primary);" onclick="prevBookingStep(1)"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn btn-accent" onclick="nextBookingStep(3)">Next <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 3: Session Type -->
+        <div class="booking-form-step" id="bookingStep3">
+          <h3 style="margin-bottom: 1.5rem;">Session Type</h3>
+          <div class="session-type">
+            <div class="type-option" onclick="selectType(this, 'In-Person')">
+              <i class="fas fa-building"></i>
+              <h4>In-Person</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Visit our office for a face-to-face session</p>
+            </div>
+            <div class="type-option" onclick="selectType(this, 'Online')">
+              <i class="fas fa-video"></i>
+              <h4>Online</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Connect via secure video call from home</p>
+            </div>
+          </div>
+          <div class="booking-nav">
+            <button class="btn btn-secondary" style="border-color: var(--primary); color: var(--primary);" onclick="prevBookingStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn btn-accent" onclick="nextBookingStep(4)">Next <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 4: Personal Info -->
+        <div class="booking-form-step" id="bookingStep4">
+          <h3 style="margin-bottom: 1.5rem;">Your Information</h3>
+          <div class="form-group">
+            <label for="clientName">Full Name *</label>
+            <input type="text" id="clientName" required placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label for="clientEmail">Email Address *</label>
+            <input type="email" id="clientEmail" required placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label for="clientPhone">Phone Number *</label>
+            <input type="tel" id="clientPhone" required placeholder="(555) 123-4567">
+          </div>
+          <div class="form-group">
+            <label for="issueType">Primary Concern</label>
+            <select id="issueType">
+              <option value="">Select an option...</option>
+              <option value="anxiety">Anxiety</option>
+              <option value="depression">Depression</option>
+              <option value="stress">Stress Management</option>
+              <option value="relationship">Relationship Issues</option>
+              <option value="trauma">Trauma</option>
+              <option value="addiction">Addiction</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="additionalNotes">Additional Notes (Optional)</label>
+            <textarea id="additionalNotes" rows="3" placeholder="Anything else you'd like us to know..."></textarea>
+          </div>
+          <div class="booking-nav">
+            <button class="btn btn-secondary" style="border-color: var(--primary); color: var(--primary);" onclick="prevBookingStep(3)"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn btn-accent" onclick="submitBooking()"><i class="fas fa-check"></i> Confirm Booking</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3><i class="fas fa-leaf"></i> COUNSELOR'S CORNELS 27</h3>
+        <p>Professional counseling services dedicated to your mental wellness and personal growth. Your journey to healing starts here.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('about')">About Us</a></li>
+          <li><a href="#" onclick="showPage('services')">Services</a></li>
+          <li><a href="#" onclick="showPage('resources')">Resources</a></li>
+          <li><a href="#" onclick="showPage('library')">My Library</a></li>
+          <li><a href="#" onclick="showPage('booking')">Book Session</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#" onclick="showModal('privacy')">Privacy Policy</a></li>
+          <li><a href="#" onclick="showModal('terms')">Terms of Service</a></li>
+          <li><a href="#" onclick="showModal('confidentiality')">Confidentiality Policy</a></li>
+          <li><a href="#" onclick="showModal('consent')">Consent for Counseling</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Send Message</a></li>
+          <li><a href="tel:+250782738895"><i class="fas fa-phone"></i> 250 782 738 895</a></li>
+          <li><a href="#" onclick="showPage('emergency')"><i class="fas fa-exclamation-circle"></i> Emergency Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; COUNSELOR'S CORNEL 27. All rights reserved.</p>
+      <p>Developed by AIMABLE from CODECHAIN ltd.</p>
+       <p>Visit CODECHAIN when you need IT and WEB services</p>.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalContent">
+      <div class="modal-header">
+        <h3 id="modalTitle">Title</h3>
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage">Message sent successfully!</span>
+  </div>
+
+  <script>
+    // Dark mode detection
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
+    }
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+      if (event.matches) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    });
+
+    // Set minimum date for booking
+    document.getElementById('bookingDate').min = new Date().toISOString().split('T')[0];
+
+    // ==========================================
+    // IN-MEMORY STORAGE SYSTEM
+    // (localStorage is not available in Poe iframe)
+    // ==========================================
+    let libraryStore = [];
+
+    // Generate unique ID
+    function generateId() {
+      return Date.now().toString(36) + Math.random().toString(36).substr(2);
+    }
+
+    // Save item to library
+    function saveToLibrary(type, title, description) {
+      // Check if already exists
+      const exists = libraryStore.some(item => item.title === title && item.type === type);
+      if (exists) {
+        showToast('This item is already in your library', 'error');
+        return;
+      }
+
+      const item = {
+        id: generateId(),
+        type: type,
+        title: title,
+        description: description,
+        dateAdded: new Date().toLocaleDateString()
+      };
+
+      libraryStore.push(item);
+      updateLibraryStats();
+      showToast(`"${title}" saved to your library!`, 'success');
+    }
+
+    // Add custom item
+    function addCustomItem(event) {
+      event.preventDefault();
+
+      const type = document.getElementById('itemType').value;
+      const title = document.getElementById('itemTitle').value;
+      const description = document.getElementById('itemDescription').value;
+
+      if (!type || !title) {
+        showToast('Please fill in required fields', 'error');
+        return;
+      }
+
+      saveToLibrary(type, title, description || 'No description provided');
+
+      // Reset form
+      document.getElementById('itemType').value = '';
+      document.getElementById('itemTitle').value = '';
+      document.getElementById('itemDescription').value = '';
+
+      renderLibrary();
+    }
+
+    // Delete item from library
+    function deleteFromLibrary(id) {
+      showConfirmDialog('Are you sure you want to remove this item from your library?', () => {
+        libraryStore = libraryStore.filter(item => item.id !== id);
+        updateLibraryStats();
+        renderLibrary();
+        showToast('Item removed from library', 'success');
+      });
+    }
+
+    // Update library stats
+    function updateLibraryStats() {
+      const videoCount = libraryStore.filter(item => item.type === 'video').length;
+      const bookCount = libraryStore.filter(item => item.type === 'book').length;
+      const audioCount = libraryStore.filter(item => item.type === 'audio').length;
+      const articleCount = libraryStore.filter(item => item.type === 'article').length;
+
+      document.getElementById('videoCount').textContent = videoCount;
+      document.getElementById('bookCount').textContent = bookCount;
+      document.getElementById('audioCount').textContent = audioCount;
+      document.getElementById('articleCount').textContent = articleCount;
+    }
+
+    // Render library items
+    function renderLibrary() {
+      const grid = document.getElementById('libraryGrid');
+      const emptyState = document.getElementById('emptyLibrary');
+
+      if (libraryStore.length === 0) {
+        grid.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+
+      grid.innerHTML = libraryStore.map(item => `
+        <div class="library-item">
+          <div class="library-item-header">
+            <div class="library-item-icon ${item.type}">
+              <i class="fas ${getIconForType(item.type)}"></i>
+            </div>
+            <div>
+              <h4>${escapeHtml(item.title)}</h4>
+              <span class="library-item-type">${item.type}</span>
+            </div>
+          </div>
+          <p>${escapeHtml(item.description)}</p>
+          <div class="library-item-footer">
+            <span class="library-item-date">Added: ${item.dateAdded}</span>
+            <div class="library-item-actions">
+              <button class="btn-view" onclick="viewItem('${item.id}')" title="View">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="btn-delete" onclick="deleteFromLibrary('${item.id}')" title="Remove">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Get icon for item type
+    function getIconForType(type) {
+      const icons = {
+        video: 'fa-play-circle',
+        book: 'fa-book',
+        audio: 'fa-headphones',
+        article: 'fa-newspaper'
+      };
+      return icons[type] || 'fa-file';
+    }
+
+    // Escape HTML to prevent XSS
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // View item
+    function viewItem(id) {
+      const item = libraryStore.find(i => i.id === id);
+      if (item) {
+        showToast(`Opening: ${item.title}`, 'success');
+      }
+    }
+
+    // Custom confirm dialog (alert/confirm not available in iframe)
+    function showConfirmDialog(message, onConfirm) {
+      const dialog = document.createElement('div');
+      dialog.className = 'confirm-dialog';
+      dialog.innerHTML = `
+        <div class="confirm-dialog-content">
+          <p>${message}</p>
+          <div class="confirm-dialog-buttons">
+            <button class="btn btn-secondary" style="border-color: var(--text-muted); color: var(--text-muted);" onclick="this.closest('.confirm-dialog').remove()">Cancel</button>
+            <button class="btn btn-accent" id="confirmBtn">Confirm</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(dialog);
+
+      dialog.querySelector('#confirmBtn').addEventListener('click', () => {
+        dialog.remove();
+        onConfirm();
+      });
+    }
+
+    // Navigation
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+
+      document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+      const activeLink = document.querySelector(`.nav-links a[onclick="showPage('${pageId}')"]`);
+      if (activeLink) activeLink.classList.add('active');
+
+      // Close mobile menu
+      document.getElementById('navLinks').classList.remove('active');
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Render library when accessing library page
+      if (pageId === 'library') {
+        renderLibrary();
+        updateLibraryStats();
+      }
+
+      // Trigger animations
+      setTimeout(animateOnScroll, 100);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('navLinks').classList.toggle('active');
+    }
+
+    // Booking System
+    let bookingData = {
+      counselor: '',
+      date: '',
+      time: '',
+      type: ''
+    };
+
+    function selectCounselor(element, name) {
+      document.querySelectorAll('.counselor-option').forEach(el => el.classList.remove('selected'));
+      element.classList.add('selected');
+      bookingData.counselor = name;
+    }
+
+    function selectTime(element, time) {
+      document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('selected'));
+      element.classList.add('selected');
+      bookingData.time = time;
+    }
+
+    function selectType(element, type) {
+      document.querySelectorAll('.type-option').forEach(el => el.classList.remove('selected'));
+      element.classList.add('selected');
+      bookingData.type = type;
+    }
+
+    function nextBookingStep(step) {
+      // Validation
+      if (step === 2 && !bookingData.counselor) {
+        showToast('Please select a counselor', 'error');
+        return;
+      }
+      if (step === 3) {
+        bookingData.date = document.getElementById('bookingDate').value;
+        if (!bookingData.date || !bookingData.time) {
+          showToast('Please select date and time', 'error');
+          return;
+        }
+      }
+      if (step === 4 && !bookingData.type) {
+        showToast('Please select session type', 'error');
+        return;
+      }
+
+      document.querySelectorAll('.booking-form-step').forEach(el => el.classList.remove('active'));
+      document.getElementById('bookingStep' + step).classList.add('active');
+
+      document.querySelectorAll('.step').forEach(el => {
+        const stepNum = parseInt(el.dataset.step);
+        el.classList.remove('active', 'completed');
+        if (stepNum < step) el.classList.add('completed');
+        if (stepNum === step) el.classList.add('active');
+      });
+    }
+
+    function prevBookingStep(step) {
+      nextBookingStep(step);
+    }
+
+    function submitBooking() {
+      const name = document.getElementById('clientName').value;
+      const email = document.getElementById('clientEmail').value;
+      const phone = document.getElementById('clientPhone').value;
+
+      if (!name || !email || !phone) {
+        showToast('Please fill in all required fields', 'error');
+        return;
+      }
+
+      // Show success modal
+      showSuccessModal();
+    }
+
+    function showSuccessModal() {
+      const modalBody = document.getElementById('modalBody');
+      document.getElementById('modalTitle').textContent = 'Booking Confirmed!';
+      modalBody.innerHTML = `
+        <div class="success-icon">
+          <i class="fas fa-check"></i>
+        </div>
+        <h4 style="text-align: center; margin-bottom: 1rem;">Your appointment has been scheduled!</h4>
+        <div style="background: var(--bg-warm); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+          <p style="margin-bottom: 0.5rem;"><strong>Counselor:</strong> ${bookingData.counselor}</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Date:</strong> ${bookingData.date}</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Time:</strong> ${bookingData.time}</p>
+          <p><strong>Type:</strong> ${bookingData.type}</p>
+        </div>
+        <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem;">A confirmation email has been sent to your email address. We look forward to seeing you!</p>
+        <button class="btn btn-accent" style="width: 100%; margin-top: 1.5rem;" onclick="closeModal(); showPage('home');">
+          Return to Home
+        </button>
+      `;
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    // Resources
+    function switchTab(category) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      document.querySelectorAll('.resource-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function filterResources() {
+      const search = document.getElementById('resourceSearch').value.toLowerCase();
+      document.querySelectorAll('.resource-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(search) ? 'block' : 'none';
+      });
+    }
+
+    // Contact Form
+    function submitContactForm(event) {
+      event.preventDefault();
+      showToast('Message sent successfully! We\'ll respond within 24 hours.', 'success');
+      event.target.reset();
+    }
+
+    // Modal
+    function showModal(type) {
+      const titles = {
+        privacy: 'Privacy Policy',
+        terms: 'Terms of Service',
+        confidentiality: 'Confidentiality Policy',
+        consent: 'Consent for Counseling'
+      };
+      const contents = {
+        privacy: '<p>Your privacy is important to us. We collect and use personal information only as needed to provide our counseling services. All data is encrypted and stored securely.</p><p style="margin-top: 1rem;">We never share your information with third parties without your explicit consent, except as required by law.</p>',
+        terms: '<p>By using our services, you agree to these terms. Our services are provided for informational and therapeutic purposes only.</p><p style="margin-top: 1rem;">Counseling sessions are confidential within the limits of the law. Please review our full terms before booking a session.</p>',
+        confidentiality: '<p>All communications between you and your counselor are strictly confidential. We adhere to professional ethical standards and legal requirements.</p><p style="margin-top: 1rem;">Exceptions to confidentiality include situations involving imminent danger, suspected abuse, or court orders.</p>',
+        consent: '<p>Before beginning counseling, you will be asked to sign a consent form acknowledging your understanding of the therapeutic process, fees, and confidentiality limits.</p><p style="margin-top: 1rem;">You have the right to withdraw consent and end therapy at any time.</p>'
+      };
+
+      document.getElementById('modalTitle').textContent = titles[type];
+      document.getElementById('modalBody').innerHTML = contents[type];
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+    }
+
+    // Toast
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const icon = toast.querySelector('i');
+      document.getElementById('toastMessage').textContent = message;
+
+      toast.className = 'toast ' + type;
+      icon.className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // Animate on scroll
+    function animateOnScroll() {
+      const elements = document.querySelectorAll('.animate-on-scroll');
+      elements.forEach((el, index) => {
+        setTimeout(() => {
+          el.classList.add('animated');
+        }, index * 100);
+      });
+    }
+
+    // Initial animation
+    window.addEventListener('load', () => {
+      setTimeout(animateOnScroll, 300);
+      updateLibraryStats();
+    });
+
+    // Close modal on overlay click
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('modalOverlay')) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
